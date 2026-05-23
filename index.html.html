@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ziyad Iqbal Bhat — Advocate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0e0c0a;
+      --cream: #f5f0e8;
+      --parchment: #ede5d4;
+      --gold: #b8952a;
+      --gold-light: #d4aa40;
+      --rust: #7a3b1e;
+      --muted: #6b5f52;
+      --border: #c9b99a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      background: var(--ink);
+      color: var(--cream);
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 3rem 6vw;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(184,149,42,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 10% 80%, rgba(122,59,30,0.15) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* Corner ornament */
+    header::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 340px; height: 340px;
+      border-bottom-left-radius: 100%;
+      background: rgba(184,149,42,0.07);
+      pointer-events: none;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.6);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .hero-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      padding: 5rem 0 3rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 9vw, 7.5rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 2.5rem;
+    }
+
+    h1 span {
+      display: block;
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(245,240,232,0.65);
+      margin-bottom: 3rem;
+    }
+
+    .hero-certs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .cert-pill {
+      border: 1px solid rgba(184,149,42,0.45);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 2;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(184,149,42,0.2);
+    }
+
+    .hero-contact a {
+      font-size: 0.82rem;
+      color: rgba(245,240,232,0.55);
+      text-decoration: none;
+      margin-right: 2rem;
+      transition: color 0.25s;
+    }
+
+    .hero-contact a:hover { color: var(--gold-light); }
+
+    .scroll-hint {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .scroll-hint::after {
+      content: '↓';
+      animation: bob 1.6s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* ── SECTION COMMON ── */
+    section {
+      padding: 7rem 6vw;
+    }
+
+    section:nth-child(even) { background: var(--parchment); }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--gold);
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── PROFILE ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .profile-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    .profile-text p { margin-bottom: 1.2rem; }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 2rem 1.8rem;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.55);
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 4rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.25s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.5rem;
+      top: 0.5rem;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      transform: translateX(-4px);
+      box-shadow: 0 0 0 3px var(--parchment), 0 0 0 4px rgba(184,149,42,0.4);
+    }
+
+    .exp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .exp-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .exp-date {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .exp-org {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+    }
+
+    .exp-note {
+      font-size: 0.78rem;
+      color: rgba(107,95,82,0.65);
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .exp-bullets li {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--muted);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.75rem;
+      top: 0.15em;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .edu-card {
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      border-radius: 4px;
+      position: relative;
+      background: var(--cream);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(14,12,10,0.1);
+    }
+
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--rust));
+      border-radius: 4px 4px 0 0;
+    }
+
+    .edu-degree {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--ink);
+    }
+
+    .edu-institution {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-location {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .edu-detail {
+      font-size: 0.83rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .edu-detail strong { color: var(--ink); }
+
+    /* ── DISSERTATION ── */
+    .diss-box {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 4rem;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diss-box::before {
+      content: '"';
+      position: absolute;
+      top: -2rem; left: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18rem;
+      color: rgba(184,149,42,0.07);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .diss-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .diss-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.25;
+      color: var(--cream);
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+
+    .diss-meta {
+      font-size: 0.82rem;
+      color: rgba(245,240,232,0.5);
+      position: relative;
+    }
+
+    .diss-meta strong { color: var(--gold-light); }
+
+    /* ── SPECIALISATIONS ── */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .spec-item {
+      padding: 1.4rem 1.6rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .spec-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--ink);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      z-index: 0;
+    }
+
+    .spec-item:hover::before { transform: translateX(0); }
+    .spec-item:hover { color: var(--gold-light); border-color: var(--ink); }
+
+    .spec-item span { position: relative; z-index: 1; }
+
+    /* ── ACHIEVEMENTS ── */
+    .ach-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .ach-card {
+      padding: 2rem;
+      border-left: 3px solid var(--gold);
+      background: var(--cream);
+    }
+
+    .ach-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .ach-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .ach-body {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* ── LANGUAGES ── */
+    .lang-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .lang-level {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(184,149,42,0.1);
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+    }
+
+    /* ── INQUIRY FORM ── */
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .inquiry-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .inquiry-info p {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.55);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-detail-item .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-detail-item a,
+    .contact-detail-item span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-detail-item a:hover { color: var(--gold-light); }
+
+    /* Form */
+    .inquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.45);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: rgba(245,240,232,0.05);
+      border: 1px solid rgba(184,149,42,0.25);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      padding: 0.85rem 1rem;
+      border-radius: 3px;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: rgba(245,240,232,0.25); }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+      background: rgba(184,149,42,0.07);
+    }
+
+    .field select option { background: #1a1612; color: var(--cream); }
+
+    .field textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+
+    .form-submit {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit {
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.15s;
+    }
+
+    .btn-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:active { transform: translateY(0); }
+
+    .form-note {
+      font-size: 0.72rem;
+      color: rgba(245,240,232,0.3);
+      line-height: 1.5;
+    }
+
+    .form-success {
+      display: none;
+      background: rgba(184,149,42,0.12);
+      border: 1px solid rgba(184,149,42,0.35);
+      border-radius: 3px;
+      padding: 1.2rem 1.5rem;
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .inquiry-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,240,232,0.45);
+      padding: 3rem 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    footer p { font-size: 0.78rem; }
+
+    footer a {
+      color: rgba(245,240,232,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--gold-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      section { padding: 4rem 5vw; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-footer { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .diss-box { padding: 2.5rem; }
+      .profile-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ HERO ════════════ -->
+<header>
+  <nav>
+    <div class="nav-logo">Ziyad Iqbal Bhat</div>
+    <ul class="nav-links">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#specialisations">Practice Areas</a></li>
+      <li><a href="#contact">Enquire</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-eyebrow">Advocate · New Delhi &amp; Kashmir, India</div>
+    <h1>
+      Ziyad Iqbal<br>
+      <span>Bhat</span>
+    </h1>
+    <p class="hero-desc">
+      Banking &amp; Finance lawyer with over five years of experience advising banks, NBFCs, and corporate clients on project finance, insolvency, and commercial arbitration — trained in London, practising across New Delhi and Kashmir.
+    </p>
+    <div class="hero-certs">
+      <div class="cert-pill">Bar Council of J&amp;K</div>
+      <div class="cert-pill">AIBE Certified</div>
+      <div class="cert-pill">Certified Arbitration Practitioner</div>
+      <div class="cert-pill">LL.M. · St George's, University of London</div>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <div class="hero-contact">
+      <a href="mailto:ziyadbhat47@gmail.com">ziyadbhat47@gmail.com</a>
+      <a href="tel:+919797410208">+91 9797410208</a>
+    </div>
+    <div class="scroll-hint">Scroll to explore</div>
+  </div>
+</header>
+
+<!-- ════════════ PROFILE ════════════ -->
+<section id="profile">
+  <div class="section-label">Professional Profile</div>
+  <h2>Rigorous International<br>Training Meets Court-Tested<br>Indian Practice</h2>
+
+  <div class="profile-grid">
+    <div class="profile-text">
+      <p>
+        Ziyad Iqbal Bhat is a Banking &amp; Finance lawyer with a robust track record across project finance, debt structuring, SARFAESI enforcement, IBC/NCLT insolvency, and commercial arbitration.
+      </p>
+      <p>
+        His academic formation — an LL.M. in International Banking &amp; Finance (2:1, Distinction) from City St George's, University of London — is anchored by specialist research into digital financial crime regulation, placing him at the intersection of cutting-edge global financial law and India's rapidly evolving regulatory landscape.
+      </p>
+      <p>
+        As a Certified Arbitration Practitioner, he has a consistent track record of resolving high-value disputes exceeding ₹2.5 Crore through structured negotiation, avoiding protracted proceedings and delivering results for clients efficiently.
+      </p>
+    </div>
+
+    <div class="profile-stats">
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Years of Practice</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">High-Value Instruments Drafted</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">₹2.5Cr+</div>
+        <div class="stat-label">Disputes Resolved in Arbitration</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">IP Campaigns Advised</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ ACHIEVEMENTS ════════════ -->
+<section id="achievements" style="background: var(--parchment);">
+  <div class="section-label">Key Achievements</div>
+  <h2>Milestones That Define<br>the Practice</h2>
+
+  <div class="ach-list">
+    <div class="ach-card">
+      <div class="ach-icon">⚖️</div>
+      <div class="ach-title">LL.M. with Distinction</div>
+      <div class="ach-body">Awarded a 2:1 (Distinction) in International Banking &amp; Finance from St George's, University of London — one of the most prestigious law schools in the UK.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🏦</div>
+      <div class="ach-title">High-Value Arbitration Wins</div>
+      <div class="ach-body">Acted as Arbitration Counsel on commercial disputes exceeding ₹2.5 Crore, consistently achieving favourable settlements without protracted proceedings.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">📄</div>
+      <div class="ach-title">100+ Instruments Drafted</div>
+      <div class="ach-body">Drafted and reviewed over 100 high-value legal instruments including loan agreements, mortgage deeds, security documents, and arbitration agreements.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🛡️</div>
+      <div class="ach-title">Zero IP Infringement Record</div>
+      <div class="ach-body">Advised on IP compliance for 15+ advertising campaigns with zero trademark infringement incidents recorded during tenure as IP Legal Advisor.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🏛️</div>
+      <div class="ach-title">J&amp;K High Court Appearances</div>
+      <div class="ach-body">Regular appearances before the J&amp;K High Court and Debt Recovery Tribunal (DRT), representing leading public and private sector banks and NBFCs.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">📋</div>
+      <div class="ach-title">30+ Banking Mandates</div>
+      <div class="ach-body">Assisted across 30+ banking and finance mandates spanning regulatory advisory, RBI compliance, and commercial dispute support from the early stages of career.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ EXPERIENCE ════════════ -->
+<section id="experience">
+  <div class="section-label">Professional Experience</div>
+  <h2>A Career Built<br>at the Intersection of<br>Finance &amp; Law</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="exp-meta">
+        <div class="exp-role">Associate — Banking &amp; Finance</div>
+        <div class="exp-date">2021 – Present</div>
+      </div>
+      <div class="exp-org">Mir Associates · Srinagar / New Delhi</div>
+      <div class="exp-note">Boutique banking &amp; finance practice; regular appearances before J&amp;K High Court and DRT</div>
+      <ul class="exp-bullets">
+        <li>Advise leading public and private sector banks and NBFCs on project finance structuring, loan documentation, security creation, and enforcement under the SARFAESI Act.</li>
+        <li>Lead end-to-end NPA resolution strategy including DRT proceedings, SARFAESI enforcement, asset possession, and auction processes.</li>
+        <li>Counsel financial institutions on IBC/NCLT insolvency: resolution plans, creditor rights, and claims management before the Committee of Creditors.</li>
+        <li>Act as Arbitration Counsel on high-value commercial disputes exceeding ₹2.5 Crore, consistently achieving favourable settlements without protracted proceedings.</li>
+        <li>Drafted and reviewed 100+ high-value instruments: loan agreements, mortgage deeds, security documents, arbitration agreements, and commercial contracts.</li>
+        <li>Provide ongoing RBI and SEBI regulatory compliance advisory to banking, lending, and financial services clients.</li>
+        <li>Advise NBFC and corporate clients on legal due diligence, real estate mortgage structuring, and title verification for finance and investment transactions.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="exp-meta">
+        <div class="exp-role">IP Legal Advisor (Remote)</div>
+        <div class="exp-date">2021 – 2023</div>
+      </div>
+      <div class="exp-org">Adgency Media · Remote</div>
+      <div class="exp-note">Concurrent part-time engagement alongside legal practice</div>
+      <ul class="exp-bullets">
+        <li>Advised on IP compliance for 15+ advertising campaigns; zero trademark infringement incidents recorded.</li>
+        <li>Managed 25+ licensing agreements; drafted IP advisory notes and vendor contract clauses on brand protection and digital IP.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="exp-meta">
+        <div class="exp-role">Junior Associate</div>
+        <div class="exp-date">2019 – 2021</div>
+      </div>
+      <div class="exp-org">Mir Associates · Srinagar</div>
+      <div class="exp-note">Part-time during final years of BA LLB — foundation in banking regulation and commercial litigation</div>
+      <ul class="exp-bullets">
+        <li>Assisted senior counsel across 30+ banking and finance mandates: regulatory advisory, RBI compliance, and commercial dispute support.</li>
+        <li>Prepared legal opinions, demand notices, written statements, and court submissions.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ EDUCATION ════════════ -->
+<section id="education" style="background: var(--parchment);">
+  <div class="section-label">Education</div>
+  <h2>Internationally Trained,<br>Domestically Rooted</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">LL.M. — International Banking &amp; Finance</div>
+      <div class="edu-institution"><a href="https://www.citystgeorges.ac.uk/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none; border-bottom: 1px solid var(--gold);">City St George's, University of London</a></div>
+      <div class="edu-location">London, United Kingdom · 2023 – 2024</div>
+      <div class="edu-detail">
+        <strong>Grade:</strong> 2:1 (Distinction)<br><br>
+        Specialised in the legal architecture governing international financial markets, with advanced coursework in cross-border banking regulation, structured finance, and financial crime law. Graduated with distinction.
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-degree">BA LLB (Hons) — First Division</div>
+      <div class="edu-institution">University of Kashmir</div>
+      <div class="edu-location">Srinagar, India · 2017 – 2022</div>
+      <div class="edu-detail">
+        <strong>Specialisations:</strong> Corporate Law · Banking Law · Intellectual Property Law<br><br>
+        Five-year integrated law programme combining undergraduate education with legal professional training, graduating First Division with specialisations in banking, corporate, and IP law.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ DISSERTATION ════════════ -->
+<section id="dissertation">
+  <div class="section-label">Dissertation</div>
+  <h2>Original Scholarly<br>Contribution</h2>
+  <div class="diss-box">
+    <div class="diss-label">LL.M. Dissertation · City St George's, University of London</div>
+    <div class="diss-title">International Legal Frameworks in Combating Digital Financial Crimes</div>
+    <div class="diss-meta">
+      This dissertation critically examines the existing international legal architecture for addressing digital financial crimes — including cyber fraud, cryptocurrency-enabled money laundering, and digital asset exploitation — analysing the effectiveness of cross-jurisdictional frameworks and proposing reforms aligned with the rapidly evolving fintech landscape.<br><br>
+      <strong>Programme:</strong> LL.M. in International Banking &amp; Finance &nbsp;·&nbsp; <strong>Result:</strong> 2:1 (Distinction)
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SPECIALISATIONS ════════════ -->
+<section id="specialisations" style="background: var(--parchment);">
+  <div class="section-label">Core Areas of Practice</div>
+  <h2>Where Expertise<br>Meets Depth</h2>
+
+  <div class="spec-grid">
+    <div class="spec-item"><span>Banking &amp; Project Finance</span></div>
+    <div class="spec-item"><span>Debt Structuring &amp; Documentation</span></div>
+    <div class="spec-item"><span>SARFAESI &amp; NPA Advisory</span></div>
+    <div class="spec-item"><span>IBC / NCLT Insolvency</span></div>
+    <div class="spec-item"><span>Commercial Arbitration</span></div>
+    <div class="spec-item"><span>RBI / SEBI Regulatory Compliance</span></div>
+    <div class="spec-item"><span>Legal Due Diligence</span></div>
+    <div class="spec-item"><span>Contract Negotiation &amp; Drafting</span></div>
+    <div class="spec-item"><span>Intellectual Property</span></div>
+    <div class="spec-item"><span>Digital Financial Crime Regulation</span></div>
+  </div>
+</section>
+
+<!-- ════════════ LANGUAGES ════════════ -->
+<section id="languages">
+  <div class="section-label">Languages</div>
+  <h2>Communication<br>Without Borders</h2>
+  <div class="lang-row">
+    <div class="lang-item">
+      <div class="lang-name">English</div>
+      <div class="lang-level">Fluent</div>
+    </div>
+    <div class="lang-item">
+      <div class="lang-name">Hindi</div>
+      <div class="lang-level">Fluent</div>
+    </div>
+    <div class="lang-item">
+      <div class="lang-name">Urdu</div>
+      <div class="lang-level">Native</div>
+    </div>
+    <div class="lang-item">
+      <div class="lang-name">Arabic</div>
+      <div class="lang-level">Proficient</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ INQUIRY / CONTACT ════════════ -->
+<section id="contact" style="background: var(--ink); color: var(--cream);">
+  <div class="section-label" style="color: var(--gold);">Client Enquiries</div>
+  <h2 style="color: var(--cream);">Discuss Your Legal<br>Matter Confidentially</h2>
+
+  <div class="inquiry-grid">
+
+    <!-- Left: contact details -->
+    <div class="inquiry-info">
+      <h3>Every matter begins with a conversation.</h3>
+      <p>
+        Whether you are a bank, NBFC, corporate entity, or individual facing a finance, insolvency, or arbitration matter — reach out to discuss how I can help. All enquiries are treated with strict confidentiality.
+      </p>
+
+      <div class="contact-detail">
+        <div class="contact-detail-item">
+          <div class="label">Email</div>
+          <a href="mailto:ziyadbhat47@gmail.com">ziyadbhat47@gmail.com</a>
+        </div>
+        <div class="contact-detail-item">
+          <div class="label">Phone / WhatsApp</div>
+          <a href="tel:+919797410208">+91 9797410208</a>
+        </div>
+        <div class="contact-detail-item">
+          <div class="label">Offices</div>
+          <span>New Delhi &amp; Srinagar, Kashmir</span>
+        </div>
+        <div class="contact-detail-item">
+          <div class="label">Bar Enrolment</div>
+          <span>Bar Council of J&amp;K · AIBE Certified</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: inquiry form -->
+    <div>
+      <div class="inquiry-form" id="inquiryForm">
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name">Full Name *</label>
+            <input type="text" id="f-name" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label for="f-org">Organisation / Company</label>
+            <input type="text" id="f-org" placeholder="Bank, NBFC, Firm, or Individual" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-email">Email Address *</label>
+            <input type="email" id="f-email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone / WhatsApp</label>
+            <input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-area">Area of Legal Matter *</label>
+          <select id="f-area" required>
+            <option value="" disabled selected>Select a practice area…</option>
+            <option>Banking &amp; Project Finance</option>
+            <option>Debt Structuring &amp; Documentation</option>
+            <option>SARFAESI &amp; NPA Advisory</option>
+            <option>IBC / NCLT Insolvency</option>
+            <option>Commercial Arbitration</option>
+            <option>RBI / SEBI Regulatory Compliance</option>
+            <option>Legal Due Diligence</option>
+            <option>Contract Negotiation &amp; Drafting</option>
+            <option>Intellectual Property</option>
+            <option>Digital Financial Crime Regulation</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Brief Description of Your Matter *</label>
+          <textarea id="f-msg" placeholder="Please describe your legal matter briefly. All information shared is strictly confidential." required></textarea>
+        </div>
+
+        <div class="form-submit">
+          <button class="btn-submit" onclick="submitInquiry()">Send Enquiry</button>
+          <div class="form-note">Your details are never shared with third parties.<br>Expect a response within 1–2 business days.</div>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          ✦ &nbsp; Thank you for your enquiry. I will review your matter and be in touch within 1–2 business days. For urgent matters, please call or WhatsApp directly on +91 9797410208.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function submitInquiry() {
+  const name    = document.getElementById('f-name').value.trim();
+  const email   = document.getElementById('f-email').value.trim();
+  const area    = document.getElementById('f-area').value;
+  const msg     = document.getElementById('f-msg').value.trim();
+
+  if (!name || !email || !area || !msg) {
+    alert('Please fill in all required fields before submitting.');
+    return;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  // Build mailto link so the inquiry arrives in Ziyad's inbox
+  const org   = document.getElementById('f-org').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+
+  const subject = encodeURIComponent(`Legal Enquiry — ${area}`);
+  const body    = encodeURIComponent(
+    `Name: ${name}\n` +
+    (org   ? `Organisation: ${org}\n`   : '') +
+    `Email: ${email}\n` +
+    (phone ? `Phone: ${phone}\n`        : '') +
+    `\nArea of Matter: ${area}\n` +
+    `\nDescription:\n${msg}`
+  );
+
+  window.location.href = `mailto:ziyadbhat47@gmail.com?subject=${subject}&body=${body}`;
+
+  // Show success message
+  document.getElementById('formSuccess').style.display = 'block';
+
+  // Reset fields
+  ['f-name','f-org','f-email','f-phone','f-msg'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-area').selectedIndex = 0;
+}
+</script>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="logo">Ziyad Iqbal Bhat</div>
+  <p>Advocate · Banking &amp; Finance · Arbitration</p>
+  <p>Bar Council of J&amp;K · AIBE Certified · Certified Arbitration Practitioner</p>
+</footer>
+
+</body>
+</html>
